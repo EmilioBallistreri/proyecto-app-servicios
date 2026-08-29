@@ -1,0 +1,333 @@
+.chat-window-container {
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  max-height: 70vh;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Header */
+.chat-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.chat-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-avatar-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.chat-header-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-light);
+}
+
+.chat-status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-card);
+}
+
+.chat-status-dot.online {
+  background-color: #10b981;
+}
+
+.chat-header-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.chat-header-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.chat-header-specialty {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.chat-header-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+}
+
+/* Messages Area */
+.chat-messages-area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.chat-bubble-row {
+  display: flex;
+  width: 100%;
+}
+
+.chat-bubble-row.user-row {
+  justify-content: flex-end;
+}
+
+.chat-bubble-row.pro-row {
+  justify-content: flex-start;
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.user-row .chat-bubble {
+  background: var(--gradient-brand);
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+.pro-row .chat-bubble {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border-bottom-left-radius: 2px;
+  border: 1px solid var(--border-light);
+}
+
+.bubble-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.bubble-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-end;
+}
+
+.bubble-time {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.user-row .bubble-time {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pro-row .bubble-time {
+  color: var(--text-muted);
+}
+
+.check-icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Typing Bubble */
+.typing-bubble {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px dashed var(--border-light) !important;
+}
+
+.typing-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* Input Bar */
+.chat-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--border-light);
+}
+
+.chat-emoji-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.chat-emoji-btn:hover {
+  color: var(--text-secondary);
+}
+
+.chat-input-field {
+  flex: 1;
+  height: 40px;
+  padding: 0 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.chat-input-field:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.chat-send-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0 !important;
+  border-radius: var(--radius-md);
+}
+
+/* System and Feedback bubble styles */
+.chat-bubble-row.system-row {
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.system-row .chat-bubble {
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 0.85rem;
+  max-width: 90%;
+  padding: 10px 16px;
+  align-items: center;
+}
+
+.feedback-trigger-bubble, .feedback-form-bubble {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: rgba(17, 24, 39, 0.9) !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.star-trigger-icon {
+  color: #fbbf24;
+  animation: pulseGlow 1.8s infinite ease-in-out;
+}
+
+.btn-feedback-start {
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  height: 36px;
+}
+
+/* Star selector */
+.star-rating-selector {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.star-select-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.star-select-btn:hover {
+  transform: scale(1.2);
+}
+
+.star-select-btn.active {
+  color: #fbbf24;
+}
+
+.feedback-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.btn-submit-feedback {
+  width: 100%;
+  height: 38px;
+  font-size: 0.85rem;
+}
+
+/* Closed Chat Footer */
+.chat-closed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  background: rgba(16, 185, 129, 0.06);
+  border-top: 1px solid rgba(16, 185, 129, 0.2);
+  color: #34d399; /* Emerald green */
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+

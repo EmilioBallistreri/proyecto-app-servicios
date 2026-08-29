@@ -1,0 +1,412 @@
+.payment-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.payment-modal-card {
+  width: 440px;
+  background: rgba(10, 15, 30, 0.95);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.payment-modal-card.invoice-mode {
+  width: 480px;
+}
+
+.payment-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.payment-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.payment-modal-title h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.payment-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.payment-close-btn:hover {
+  color: var(--text-primary);
+}
+
+.payment-pro-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  font-size: 0.85rem;
+}
+
+.payment-pro-summary strong {
+  color: var(--text-primary);
+}
+
+.pay-summary-amount {
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+/* 3D Flipping Card Visualizer */
+.card-3d-wrapper {
+  perspective: 1000px;
+  width: 100%;
+  height: 200px;
+  margin: 8px 0;
+}
+
+.credit-card-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.credit-card-3d.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 24px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.front-face {
+  background: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #4338ca 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.back-face {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: rotateY(180deg);
+  padding: 20px 0;
+}
+
+.card-chip {
+  width: 44px;
+  height: 32px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-radius: 6px;
+}
+
+.card-brand-logo {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.card-number-display {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  margin: 14px 0;
+  text-align: left;
+}
+
+.card-display-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+  letter-spacing: 0.5px;
+}
+
+.card-display-value {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.card-holder-display {
+  text-align: left;
+  float: left;
+}
+
+.card-expiry-display {
+  text-align: right;
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+}
+
+/* Card Back face parts */
+.card-black-strip {
+  width: 100%;
+  height: 40px;
+  background: #111;
+  margin-top: 10px;
+}
+
+.card-cvc-field {
+  padding: 0 24px;
+  text-align: right;
+  margin-top: 24px;
+}
+
+.cvc-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.cvc-box {
+  background: white;
+  color: #111;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Styles */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.btn-submit-payment {
+  height: 44px;
+  font-weight: 700;
+}
+
+.security-footer {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Spinner mini */
+.payment-processing-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.spinner-mini {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Commercial Digital Receipt Invoice layout */
+.invoice-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.invoice-success-icon {
+  color: #34d399;
+}
+
+.invoice-header h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.invoice-header p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.digital-receipt {
+  background: white;
+  color: #1e293b;
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+.receipt-banner {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-align: center;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  color: #475569;
+}
+
+.receipt-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 10px;
+}
+
+.receipt-meta-col span {
+  color: #64748b;
+  display: block;
+}
+
+.receipt-billing-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 12px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.receipt-row span {
+  color: #64748b;
+}
+
+.receipt-row strong {
+  color: #0f172a;
+}
+
+.receipt-pricing-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.receipt-price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.receipt-price-row span:first-child {
+  color: #64748b;
+}
+
+.receipt-price-row span:last-child {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.receipt-price-divider {
+  border-top: 1px dashed #cbd5e1;
+  margin: 4px 0;
+}
+
+.total-row {
+  font-size: 0.95rem;
+}
+
+.total-row span:first-child {
+  font-weight: 800;
+  color: #0f172a !important;
+}
+
+.total-highlight {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #4f46e5 !important;
+}
+
+.invoice-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-invoice-print {
+  flex: 1;
+  height: 40px;
+}
+
+.btn-invoice-close {
+  flex: 1.2;
+  height: 40px;
+}
+
+/* Light theme adaptive */
+.light-theme .payment-modal-card {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+}

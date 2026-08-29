@@ -1,0 +1,130 @@
+.signature-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.signature-modal-card {
+  width: 460px;
+  background: rgba(10, 15, 30, 0.96);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.signature-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.signature-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.signature-title-row h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.signature-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.signature-close-btn:hover {
+  color: var(--text-primary);
+}
+
+.signature-modal-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* Canvas container */
+.canvas-container {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px dashed rgba(99, 102, 241, 0.3);
+  background: white; /* Ink style requires clear white backdrop */
+}
+
+.signature-pad-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  z-index: 5;
+}
+
+.signature-canvas-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Actions */
+.signature-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+}
+
+.btn-clear-signature {
+  height: 40px;
+  gap: 6px;
+}
+
+.btn-confirm-signature {
+  height: 40px;
+  gap: 6px;
+}
+
+.signature-trust-footer {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Light theme overrides */
+.light-theme .signature-modal-card {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
+}
+.light-theme .canvas-container {
+  border-color: #cbd5e1;
+}

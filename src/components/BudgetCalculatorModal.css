@@ -1,0 +1,288 @@
+.calc-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.calc-modal-card {
+  width: 820px;
+  max-width: 95vw;
+  background: rgba(10, 15, 30, 0.96);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.calc-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calc-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calc-header-title h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.calc-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.calc-close-btn:hover {
+  color: var(--text-primary);
+}
+
+.calc-modal-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Two Columns Columns Grid */
+.calc-columns-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+}
+
+/* Left Column: inputs */
+.calc-inputs-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.work-type-selector-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.work-type-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.01);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.work-type-btn:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.work-type-btn.active {
+  border-color: var(--accent-primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.work-icon {
+  font-size: 1.1rem;
+}
+
+.work-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Sliders */
+.calc-range-slider {
+  width: 100%;
+  margin-top: 8px;
+  cursor: pointer;
+  accent-color: var(--accent-primary);
+}
+
+.range-bounds-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Price Box */
+.calc-pricing-display {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calc-price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.calc-price-row strong {
+  color: var(--text-primary);
+}
+
+.calc-price-divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: 4px 0;
+}
+
+.calc-price-row.total-row {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.calc-grand-total {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--accent-primary);
+}
+
+.calc-disclaimer {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: block;
+  text-align: left;
+}
+
+/* Right Column: Recommendations */
+.calc-recommendations-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  border-left: 1px solid var(--border-light);
+  padding-left: 28px;
+}
+
+.calc-recommendations-panel h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.recom-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.recom-pros-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  overflow-y: auto;
+  max-height: 280px;
+  padding-right: 4px;
+}
+
+.recom-pros-list::-webkit-scrollbar {
+  width: 4px;
+}
+.recom-pros-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.05);
+  border-radius: 999px;
+}
+
+.recom-pro-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.recom-pro-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.recom-pro-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.recom-pro-details h5 {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.recom-pro-details span {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.btn-recom-contact {
+  height: 28px;
+  font-size: 0.72rem;
+  padding: 0 10px;
+  margin-top: 8px;
+  gap: 4px;
+  width: fit-content;
+}
+
+.no-recom-txt {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Adaptive Light Theme overrides */
+.light-theme .calc-modal-card {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.12);
+}
+.light-theme .calc-recommendations-panel {
+  border-color: #e2e8f0;
+}
+.light-theme .recom-pro-card {
+  border-color: #e2e8f0;
+}
+.light-theme .work-type-btn.active {
+  background: rgba(99, 102, 241, 0.05);
+}

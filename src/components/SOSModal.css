@@ -1,0 +1,295 @@
+.sos-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.sos-modal-card {
+  width: 520px;
+  background: rgba(15, 10, 15, 0.96);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 25px 60px rgba(239, 68, 68, 0.15);
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.sos-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sos-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sos-header-title h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ef4444; /* High Priority Red */
+  letter-spacing: -0.2px;
+}
+
+.alert-red-pulse {
+  animation: alertPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes alertPulse {
+  0%, 100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.5)); }
+  50% { transform: scale(1.15); opacity: 0.7; filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.8)); }
+}
+
+.sos-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.sos-close-btn:hover {
+  color: var(--text-primary);
+}
+
+.sos-modal-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Emergency Categories Grid */
+.emergency-categories-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emergency-category-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.01);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.emergency-category-card:hover {
+  border-color: var(--hover-accent);
+  background: rgba(255, 255, 255, 0.03);
+  transform: translateX(4px);
+}
+
+.emergency-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emergency-card-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.emergency-card-info p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Step 2: Radar style */
+.sos-radar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  gap: 20px;
+}
+
+.radar-waves {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 68, 68, 0.02);
+  overflow: hidden;
+}
+
+.radar-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  animation: radarExpand 3s infinite linear;
+}
+
+.circle-1 { width: 50px; height: 50px; animation-delay: 0s; }
+.circle-2 { width: 100px; height: 100px; animation-delay: 1s; }
+.circle-3 { width: 150px; height: 150px; animation-delay: 2s; }
+
+.radar-sweeper {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: linear-gradient(45deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0) 100%);
+  top: 0;
+  left: 0;
+  transform-origin: bottom right;
+  animation: radarRotate 2.5s infinite linear;
+}
+
+.radar-center-icon {
+  z-index: 5;
+  animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+@keyframes radarExpand {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(1.1); opacity: 0; }
+}
+
+@keyframes radarRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.radar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.spinner-radar {
+  animation: spin 1.5s infinite linear;
+  color: #ef4444;
+}
+
+.radar-subtext {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Step 3: Success Match */
+.sos-success-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.success-badge-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.shield-success-icon {
+  color: #34d399; /* Green success */
+  animation: alertPulse 1.5s infinite ease-in-out;
+}
+
+.success-badge-wrapper h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.success-badge-wrapper p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.sos-pro-matched-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  background: rgba(52, 211, 153, 0.02);
+  text-align: left;
+}
+
+.sos-matched-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #34d399;
+}
+
+.sos-matched-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.matched-specialty {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sos-matched-details h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.matched-location {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.btn-start-sos-chat {
+  width: 100%;
+  height: 44px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn-start-sos-chat:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45);
+}
+
+/* Light Theme overrides */
+.light-theme .sos-modal-card {
+  background: rgba(255, 250, 250, 0.98);
+  box-shadow: 0 25px 60px rgba(239, 68, 68, 0.08);
+}

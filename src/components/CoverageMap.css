@@ -1,0 +1,313 @@
+.map-view-container {
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  margin-bottom: 32px;
+}
+
+.map-view-header {
+  text-align: left;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 12px;
+}
+
+.map-view-header h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.map-view-header p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.map-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  background: rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  aspect-ratio: 800/450;
+}
+
+.map-svg-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Rivers & Districts styles */
+.river-shape {
+  fill: rgba(34, 211, 238, 0.02);
+  stroke: rgba(34, 211, 238, 0.08);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 3;
+}
+
+.district-link {
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-dasharray: 4 4;
+  stroke-width: 1.5;
+}
+
+.district-node {
+  fill: rgba(255, 255, 255, 0.02);
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 2;
+  transition: all var(--transition-normal);
+}
+
+.district-node.active {
+  fill: rgba(99, 102, 241, 0.15);
+  stroke: var(--accent-primary);
+  stroke-width: 2.5;
+}
+
+.district-label-txt {
+  fill: var(--text-secondary);
+  font-size: 11px;
+  text-anchor: middle;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+}
+
+.zone-glow-circle {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Marker Pins overlays */
+.map-marker-pin {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 20;
+  transition: transform var(--transition-fast);
+}
+
+.map-marker-pin:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  z-index: 30;
+}
+
+.map-marker-pin.selected {
+  z-index: 35;
+}
+
+.pin-marker-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+  border: 2px solid white;
+}
+
+.map-marker-pin.selected .pin-marker-dot {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); /* Yellow gold for selected */
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+  border-color: white;
+}
+
+.pin-icon {
+  color: white;
+}
+
+/* Radar Wave */
+.pin-radar-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-primary);
+  animation: radarPulse 1.8s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+  pointer-events: none;
+}
+
+.map-marker-pin.selected .pin-radar-wave {
+  border-color: #fbbf24;
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Tooltip Popup Card */
+.map-popup-card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: 290px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  text-align: left;
+}
+
+.popup-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.popup-close-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.popup-card-header {
+  display: flex;
+  gap: 12px;
+}
+
+.popup-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-light);
+}
+
+.popup-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popup-specialty {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.popup-header-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.popup-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.popup-pricing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+}
+
+.popup-price-value {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+.popup-experience {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.popup-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-popup-view {
+  flex: 1;
+  font-size: 0.8rem;
+  height: 34px;
+  padding: 0;
+}
+
+.btn-popup-contact {
+  flex: 1.2;
+  font-size: 0.8rem;
+  height: 34px;
+  padding: 0;
+}
+
+/* Theme light adaptive styles */
+.light-theme .map-canvas-wrapper {
+  background: rgba(241, 245, 249, 0.8);
+}
+
+.light-theme .river-shape {
+  fill: rgba(8, 145, 178, 0.03);
+  stroke: rgba(8, 145, 178, 0.12);
+}
+
+.light-theme .district-node {
+  fill: rgba(0, 0, 0, 0.02);
+  stroke: rgba(0, 0, 0, 0.06);
+}
+
+.light-theme .district-link {
+  stroke: rgba(0, 0, 0, 0.03);
+}
+
+.light-theme .district-label-txt {
+  fill: var(--text-secondary);
+}
+
+.light-theme .pin-marker-dot {
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.3);
+}
+
+.light-theme .map-popup-card {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .map-canvas-wrapper {
+    aspect-ratio: 1/1; /* Square on mobile for accessibility */
+  }
+  .map-popup-card {
+    width: calc(100% - 32px);
+    bottom: 16px;
+    left: 16px;
+  }
+}
